@@ -1,5 +1,5 @@
 "use strict";
-/* Campus Strangers — IUB (unofficial student project)
+/* Campus Strangers — IUB, NSU & AIUB (unofficial student project)
    Anonymous text chat. Real matching uses Supabase Realtime presence +
    broadcast only: no database tables, no stored chat history. */
 
@@ -12,33 +12,36 @@ const MAX_LEN = 500;
 const ICEBREAKERS = {
   casual: [
     "Library or cafeteria — where do you actually spend your breaks?",
+    "IUB, NSU or AIUB — be honest, whose campus food wins?",
+    "Bashundhara or Kuril side — how long is your commute to campus?",
     "Which club would you join if you had one free afternoon a week?",
-    "Best tea/coffee spot near Bashundhara campus?",
+    "Best tea/coffee spot near your campus gate?",
     "Morning classes or afternoon classes — which team are you?",
     "What is one course everyone warned you about, but you secretly liked?",
-    "If IUB had a rooftop hangout, what should be up there?",
+    "If your campus had a rooftop hangout, what should be up there?",
     "Bus, rickshaw, or walking from the gate — how do you reach campus?",
-    "Which semester felt the longest so far, Spring, Summer or Autumn?"
+    "Which semester felt the longest so far?"
   ],
   study: [
     "Which course are you revising this week — BUS201, ECN201, or something scarier?",
-    "Group study in the library discussion room, or solo with headphones?",
+    "Group study in the library, or solo with headphones?",
     "Share one study trick that actually raised your CGPA.",
     "Advising week survival tip: what do you wish you knew earlier?",
+    "Semester finals: all-nighter team or early-sleeper team?",
     "Which foundation course surprised you the most?",
     "Notes on paper or slides on a tablet — what works for you?"
   ],
   help: [
     "What campus question can I help with — advising, library, clubs, transport?",
-    "New to Bashundhara R/A? Ask me about getting around.",
+    "New to Bashundhara/Kuril? Ask me about getting around.",
     "Which office or service do you need to find on campus?",
     "Course registration confusion? Describe it and let's untangle it."
   ]
 };
 
 const BOT_LINES = [
-  "Assalamu alaikum! Demo bot here — in live mode I'd be a real IUB student. Which department are you from?",
-  "Nice! Library discussion rooms are my favourite study spot. What about you?",
+  "Assalamu alaikum! Demo bot here — in live mode I'd be a real IUB, NSU or AIUB student. Which university and department are you from?",
+  "Nice! Library discussion rooms are my favourite study spot, whichever campus I'm on. What about you?",
   "Haha, advising week is chaos for everyone. How many credits are you taking this semester?",
   "Try the reaction button on my message, or save this chat as an image from the top bar.",
   "In live mode your phone number or Facebook handle would be masked automatically. Try typing one!",
@@ -71,8 +74,8 @@ const state = {
   sentCount: 0, recvCount: 0, warnings: 0, lastSentAt: 0, recentSent: [],
   typingTimer: null, partnerTypingTimer: null, graceTimer: null,
   saveRequested: false, partnerSaveRequested: false, nextArmed: false,
-  filters: { mode: "casual", dept: "any", year: "any" },
-  me: { dept: "", year: "" }
+  filters: { mode: "casual", dept: "any", year: "any", uni: "any" },
+  me: { dept: "", year: "", uni: "IUB" }
 };
 
 /* ---------- helpers ---------- */
@@ -131,10 +134,10 @@ const MODALS = {
       <li>Messages travel through a realtime channel between two browsers and are <strong>not written to any database</strong>. When the chat ends, they exist only on the two screens — unless someone saved an image, which we cannot prevent. Assume anything you type could be screenshotted.</li>
       <li>A random device code is kept in <strong>your browser only</strong> so blocks and saved-stranger codes work. Clear site data to erase it.</li>
       <li>Reports are stored <strong>on your device</strong> in this version; reporting also blocks that device from matching you again. For anything serious, contact the helplines in Safety.</li>
-      <li>Your optional department/year choices are shown to your matched stranger and used only for matching.</li>
+      <li>Your university and optional department/year choices are shown to your matched stranger and used only for matching.</li>
       <li>Settings (theme, sound) stay in your browser.</li>
     </ul>
-    <p>Unofficial student project — not affiliated with Independent University, Bangladesh.</p>`],
+    <p>Unofficial student project — not affiliated with, endorsed by, or operated by IUB, NSU, or AIUB.</p>`],
   termsModal: ["Rules & terms", `
     <p>By chatting you confirm you are <strong>18 or older</strong> and agree to:</p>
     <ul>
@@ -312,39 +315,31 @@ function saveChatImage() {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
   const grad = x.createLinearGradient(0, 0, W, H);
-  grad.addColorStop(0, "#3d1157"); grad.addColorStop(1, "#10123d");
+  grad.addColorStop(0, "#2a1a5e"); grad.addColorStop(1, "#0b1026");
   x.fillStyle = grad; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#f7941e"; x.font = "800 30px 'Segoe UI', sans-serif";
-  x.fillText("Campus Strangers — IUB", pad, 56);
-  x.fillStyle = "#cdc4f2"; x.font = "17px 'Segoe UI', sans-serif";
+  x.fillStyle = "#f59e0b"; x.font = "800 30px 'Segoe UI', sans-serif";
+  x.fillText("Campus Strangers", pad, 56);
+  x.fillStyle = "#b8c0e8"; x.font = "17px 'Segoe UI', sans-serif";
   x.fillText("Anonymous chat · " + new Date().toLocaleDateString() + (state.demo ? " · Demo" : ""), pad, 86);
   let y = 130;
   for (const { m, lines } of rows) {
     const bw = Math.min(W - pad * 2 - 60, Math.max(...lines.map((l) => meas.measureText(l).width)) + 34);
     const bh = lines.length * lineH + 16;
     const bx = m.from === "me" ? W - pad - bw : pad;
-    x.fillStyle = m.from === "me" ? "#9333a8" : "#343a8f";
+    x.fillStyle = m.from === "me" ? "#7c3aed" : "#2563eb";
     x.beginPath(); x.roundRect(bx, y, bw, bh, 16); x.fill();
     x.fillStyle = "#fff"; x.font = "20px 'Segoe UI', sans-serif";
     lines.forEach((l, i) => x.fillText(l, bx + 17, y + 32 + i * lineH));
     y += bh + 18;
   }
-  x.fillStyle = "#cdc4f2"; x.font = "15px 'Segoe UI', sans-serif";
-  x.fillText("Unofficial student project · not affiliated with IUB", pad, H - 26);
-  const finish = () => {
-    const a = document.createElement("a");
-    a.download = "campus-strangers-chat.png"; a.href = c.toDataURL("image/png"); a.click();
-    toast("Chat image downloaded.");
-  };
-  const logo = new Image();
-  logo.onload = () => {
-    x.fillStyle = "#fff";
-    x.beginPath(); x.roundRect(W - pad - 92, 22, 92, 92, 16); x.fill();
-    x.drawImage(logo, W - pad - 86, 28, 80, 80);
-    finish();
-  };
-  logo.onerror = finish;
-  logo.src = "iub-logo.jpg";
+  x.fillStyle = "#b8c0e8"; x.font = "15px 'Segoe UI', sans-serif";
+  x.fillText("Unofficial student project · not affiliated with IUB, NSU, or AIUB", pad, H - 26);
+  // simple chat-bubble mark, top-right (no university logo)
+  x.fillStyle = "#7c3aed"; x.beginPath(); x.arc(W - pad - 52, 48, 26, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#38bdf8"; x.beginPath(); x.arc(W - pad - 24, 72, 20, 0, Math.PI * 2); x.fill();
+  const a = document.createElement("a");
+  a.download = "campus-strangers-chat.png"; a.href = c.toDataURL("image/png"); a.click();
+  toast("Chat image downloaded.");
 }
 
 /* ---------- report / block / save stranger ---------- */
@@ -366,7 +361,7 @@ function reportPartner(reason) {
 function reconnectCode() {
   const seed = (state.roomId || "demo") + deviceId + (state.partner?.deviceId || "");
   let h = 0; for (const ch of seed) h = ((h << 5) - h + ch.charCodeAt(0)) | 0;
-  return "IUB-" + Math.abs(h).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+  return "CS-" + Math.abs(h).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
 }
 function onPartnerSaveRequest() {
   state.partnerSaveRequested = true;
@@ -377,7 +372,7 @@ function completeSaveStranger() {
   const code = reconnectCode();
   const saved = store.get("savedStrangers", []);
   if (!saved.some((s) => s.code === code)) {
-    saved.push({ code, at: new Date().toISOString(), label: $("#partnerSub").textContent });
+    saved.push({ code, at: new Date().toISOString(), label: $("#partnerTitle").textContent + " · " + $("#partnerSub").textContent });
     store.set("savedStrangers", saved);
   }
   systemMsg(`⭐ Saved stranger! Your reconnect code is ${code} — it is stored only in this browser.`);
@@ -388,7 +383,7 @@ function renderSaved() {
   const saved = store.get("savedStrangers", []);
   $("#savedBox").hidden = !saved.length;
   $("#savedList").innerHTML = saved.map((s) =>
-    `<li><span>${esc(s.label || "IUB Stranger")}</span><code>${esc(s.code)}</code></li>`).join("");
+    `<li><span>${esc(s.label || "Campus Stranger")}</span><code>${esc(s.code)}</code></li>`).join("");
 }
 
 /* ---------- matching (Supabase Realtime) ---------- */
@@ -414,14 +409,27 @@ function lobbyPeers() {
   return Object.values(state.lobby.presenceState()).flat().filter((p) => p.id !== sessionId);
 }
 function onLobbySync() {
-  const online = lobbyPeers().length + 1;
+  const peers = lobbyPeers();
+  const online = peers.length + 1;
   $("#onlineCount").textContent = CONFIGURED ? online : "—";
   $("#queueOnline").textContent = online;
+  const counts = { IUB: 0, NSU: 0, AIUB: 0 };
+  const mine = $("#myUniSel")?.value || state.me.uni;
+  if (counts[mine] !== undefined) counts[mine]++;
+  peers.forEach((p) => { const u = p.me?.uni; if (counts[u] !== undefined) counts[u]++; });
+  const label = `IUB ${counts.IUB} · NSU ${counts.NSU} · AIUB ${counts.AIUB}`;
+  $("#queueUniCounts").textContent = label + " online";
+  $("#onlinePill").title = "Students online now — " + label;
   if (state.waiting) tryMatch();
 }
 function wideningLevel() {
   const waited = (Date.now() - state.waitStarted) / 1000;
   return waited > 60 ? 3 : waited > 40 ? 2 : waited > 20 ? 1 : 0;
+}
+function uniMatches(pref, myUni, peerUni) {
+  if (!pref || pref === "any") return true;
+  if (pref === "same") return Boolean(myUni && peerUni && myUni === peerUni);
+  return peerUni === pref;
 }
 function compatible(peer) {
   if (!peer || peer.status !== "waiting") return false;
@@ -429,6 +437,11 @@ function compatible(peer) {
   const lvl = wideningLevel();
   const f = state.filters, pf = peer.filters || {};
   if (lvl < 3 && pf.mode !== f.mode) return false;
+  // university preference both ways; widens at level 2 (40s) like department
+  if (lvl < 2) {
+    if (!uniMatches(f.uni, state.me.uni, peer.me?.uni)) return false;
+    if (!uniMatches(pf.uni, peer.me?.uni, state.me.uni)) return false;
+  }
   // department: I want theirs (peer.me.dept), they want mine — "any" always passes
   if (lvl < 2) {
     if (f.dept !== "any" && peer.me?.dept && peer.me.dept !== f.dept) return false;
@@ -477,8 +490,12 @@ function resetChatState() {
   $("#partnerBanner").hidden = true; $("#saveStrangerBtn").hidden = true;
   const nb = $("#nextBtn"); nb.classList.remove("armed"); nb.textContent = "Next ⏭";
 }
+function partnerTitle(me) {
+  return me?.uni && me.uni !== "other" ? me.uni + " student" : "Campus Stranger";
+}
 function partnerLabel(me) {
   const bits = [];
+  if (me?.uni && me.uni !== "other") bits.push(me.uni + " student");
   if (me?.dept) bits.push(me.dept);
   if (me?.year) bits.push(me.year === "grad" ? "Graduate" : me.year + ["st","nd","rd","th"][me.year - 1] + " year");
   return bits.length ? bits.join(" · ") + " · Anonymous" : "Anonymous · text only";
@@ -496,7 +513,7 @@ function joinRoom(roomId, icebreaker, partner) {
   clearInterval(state.queueTimer); clearTimeout(state.inviteTimer);
   state.roomId = roomId; state.partner = partner; state.demo = false;
   resetChatState();
-  $("#partnerTitle").textContent = "IUB Stranger";
+  $("#partnerTitle").textContent = partnerTitle(partner.me);
   $("#partnerSub").textContent = partnerLabel(partner.me);
   trackLobby("chatting");
   state.room = state.supabase.channel("room-" + roomId, { config: { presence: { key: sessionId } } });
@@ -521,7 +538,7 @@ function joinRoom(roomId, icebreaker, partner) {
       if (status === "SUBSCRIBED") await state.room.track({ id: sessionId, deviceId });
     });
   openChat(icebreaker);
-  systemMsg("You're connected with an anonymous IUB student. Say salaam! 👋");
+  systemMsg(`You're connected with an anonymous ${partner.me?.uni && partner.me.uni !== "other" ? partner.me.uni + " " : ""}student. Say salaam! 👋`);
   beep(990);
 }
 function startGrace() {
@@ -568,8 +585,8 @@ function nextChat() {
 
 /* ---------- queue ---------- */
 function readSetup() {
-  state.filters = { mode: $("#modeSel").value, dept: $("#deptSel").value, year: $("#yearSel").value };
-  state.me = { dept: $("#myDeptSel").value, year: $("#myYearSel").value };
+  state.filters = { mode: $("#modeSel").value, dept: $("#deptSel").value, year: $("#yearSel").value, uni: $("#matchUniSel").value };
+  state.me = { dept: $("#myDeptSel").value, year: $("#myYearSel").value, uni: $("#myUniSel").value };
 }
 function startQueue() {
   readSetup();
@@ -579,7 +596,7 @@ function startQueue() {
   show("queue");
   trackLobby("waiting");
   const notes = ["Matching by your filters…", "Still looking — filters widen after 20s…",
-    "Widening department filter…", "Widening to any mode — hang tight…"];
+    "Widening university + department filters…", "Widening to any mode — hang tight…"];
   clearInterval(state.queueTimer);
   state.queueTimer = setInterval(() => {
     const s = Math.floor((Date.now() - state.waitStarted) / 1000);
@@ -597,7 +614,7 @@ function cancelQueue() {
 function startDemo() {
   readSetup();
   state.demo = true; state.waiting = false;
-  state.roomId = "demo"; state.partner = { id: "bot", deviceId: "demo-bot", me: {} };
+  state.roomId = "demo"; state.partner = { id: "bot", deviceId: "demo-bot", me: { uni: "NSU", dept: "BBA", year: "2" } };
   botIdx = 0; resetChatState();
   $("#partnerTitle").textContent = "Demo Stranger (bot)";
   $("#partnerSub").textContent = "Demo mode · not a real student";

@@ -1,7 +1,10 @@
-# Campus Strangers — IUB
+# Campus Strangers — IUB, NSU & AIUB
 
-Anonymous, text-only student chat for Independent University, Bangladesh
-students. **Unofficial student project — not affiliated with IUB.**
+Anonymous, text-only student chat for students of IUB (Independent
+University, Bangladesh), NSU (North South University) and AIUB (American
+International University-Bangladesh), all together in one pool.
+**Unofficial student project — not affiliated with, endorsed by, or
+operated by IUB, NSU, or AIUB.** No university logos are used.
 Original design and copy; feature ideas researched in `RESEARCH.md`.
 
 No signup, no profile, no database, no stored chat history. Real matching
@@ -13,7 +16,7 @@ broadcast channels only).
 | File | Purpose |
 |---|---|
 | `index.html` | Page structure: landing, queue, chat, modals |
-| `styles.css` | IUB purple/deep-blue/orange theme with IUB logo, dark + light, mobile-first |
+| `styles.css` | Neutral indigo/violet + cyan/orange theme (no university logo), dark + light, mobile-first |
 | `app.js` | Matching, chat, safety filters, demo bot, all interactions |
 | `config.js` | **You fill this in**: Supabase URL + anon key |
 | `RESEARCH.md` | Research findings and design decisions |
@@ -50,10 +53,13 @@ notice and only **Demo mode** (bot) works — it never fakes a real match.
 - Online count = lobby presence size.
 - When you tap Start, you become `waiting`. The waiting user with the
   lexicographically smaller session id deterministically invites the
-  longest-waiting compatible peer (mode must match; department/year filters
-  respected when both sides declared them; blocked devices excluded).
-- Filters **widen automatically**: after 20s year is ignored, 40s department,
-  60s mode — queue screen explains this live.
+  longest-waiting compatible peer (mode must match; university preference —
+  same university / any / a specific one of IUB, NSU, AIUB — plus
+  department/year filters respected both ways; blocked devices excluded).
+  Your university travels in the presence payload, and the queue shows
+  per-university online counts.
+- Filters **widen automatically**: after 20s year is ignored, 40s university
+  + department, 60s mode — queue screen explains this live.
 - On accept, both join a private `room-<random>` broadcast channel. Messages,
   typing, seen, reactions, save-stranger requests and leave events are
   broadcast there and **never written to a database**.
@@ -61,9 +67,12 @@ notice and only **Demo mode** (bot) works — it never fakes a real match.
 
 ## Features
 
-18+ & rules gate · mode (Casual / Study buddy / Campus help) + department
-(verified IUB departments grouped by school) + year filters · shared IUB
-icebreaker · typing indicator · seen ticks · emoji reactions · timestamps ·
+18+ & rules gate · university selector (your university + match with same /
+any / IUB / NSU / AIUB) · mode (Casual / Study buddy / Campus help) +
+combined department list (BBA, CSE, EEE, English, Economics, HRM, Marketing,
+Finance, MIS, Media & Communication, Law, Pharmacy, Architecture, Public
+Health) + year filters · partner label shows their university/department/year
+· per-university online counts · shared multi-campus icebreaker · typing indicator · seen ticks · emoji reactions · timestamps ·
 contact masking (phone/email/URL/@handle) · severe-abuse blocking, mild-rude
 blur-to-reveal · bKash/Nagad money warnings · under-18 reminder · crisis
 banner with 999 + Kaan Pete Roi · report (last-50 evidence saved on device,
@@ -85,7 +94,7 @@ privacy / rules / safety modals · labelled Demo-bot mode for testing.
   it as such.
 - The 18+ gate is self-declared. Keep helplines visible; respond to abuse
   reports promptly if you operate it publicly.
-- Do not use IUB's official logo or imply university endorsement.
+- Do not use any university's official logo or imply endorsement by IUB, NSU, or AIUB.
 
 ## Local test
 

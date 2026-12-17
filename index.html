@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Campus Strangers — IUB | Anonymous student chat</title>
-<meta name="description" content="Anonymous, text-only chat with a fellow Independent University, Bangladesh student. No signup, no profile, no chat history. Unofficial student project.">
+<title>Campus Strangers — IUB, NSU &amp; AIUB | Anonymous student chat</title>
+<meta name="description" content="Anonymous, text-only chat with students from IUB, NSU and AIUB. No signup, no profile, no chat history. Unofficial student project — not affiliated with IUB, NSU, or AIUB.">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" type="image/jpeg" href="iub-logo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='26' r='9' fill='%23ffffff' opacity='.95'/%3E%3Ccircle cx='42' cy='40' r='9' fill='%2338bdf8'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="topbar">
-  <div class="brand" aria-label="Campus Strangers IUB">
-    <img class="brand-logo" src="iub-logo.jpg" alt="IUB logo" width="44" height="44">
-    <span class="brand-text">Campus Strangers <small>IUB edition</small></span>
+  <div class="brand" aria-label="Campus Strangers">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="30" height="30"><defs><linearGradient id="csGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#csGrad)"/><circle cx="24" cy="26" r="9" fill="#fff" opacity=".95"/><circle cx="42" cy="40" r="9" fill="#38bdf8"/></svg></span>
+    <span class="brand-text">Campus Strangers <small>IUB · NSU · AIUB</small></span>
   </div>
   <div class="top-actions">
     <span class="online-pill" id="onlinePill" title="Students online now"><span class="dot" aria-hidden="true"></span><span id="onlineCount">—</span>&nbsp;online</span>
@@ -28,9 +28,8 @@
   <!-- ============ LANDING / SETUP ============ -->
   <section id="landing" class="landing">
     <div class="hero">
-      <div class="hero-logo"><img src="iub-logo.jpg" alt="IUB logo" width="225" height="225"></div>
-      <p class="eyebrow">Independent University, Bangladesh · Bashundhara R/A</p>
-      <h1>Talk to a fellow IUB student.<br><span>Stay completely anonymous.</span></h1>
+      <p class="eyebrow">IUB · NSU · AIUB — Bashundhara &amp; Kuril, Dhaka</p>
+      <h1>Talk to a student from IUB, NSU or AIUB.<br><span>Stay completely anonymous.</span></h1>
       <p class="lede">Text only. No signup, no name, no photo, no profile — and no chat history kept on a server. When you both leave, the conversation is gone.</p>
       <ul class="trust-row" aria-label="Privacy promises">
         <li>🚫 No account</li>
@@ -49,6 +48,28 @@
         Until then, you can test everything in Demo mode below.
       </div>
 
+      <div class="field-row">
+        <label class="field">
+          <span>Your university</span>
+          <select id="myUniSel" aria-label="Your university">
+            <option value="IUB">IUB — Independent University, Bangladesh</option>
+            <option value="NSU">NSU — North South University</option>
+            <option value="AIUB">AIUB — American International University-Bangladesh</option>
+            <option value="other">Other university</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Match me with</span>
+          <select id="matchUniSel" aria-label="Match with university">
+            <option value="any">Any university</option>
+            <option value="same">Same university as me</option>
+            <option value="IUB">IUB students</option>
+            <option value="NSU">NSU students</option>
+            <option value="AIUB">AIUB students</option>
+          </select>
+        </label>
+      </div>
+
       <label class="field">
         <span>Chat mode</span>
         <select id="modeSel" aria-label="Chat mode">
@@ -63,30 +84,12 @@
           <span>Their department</span>
           <select id="deptSel" aria-label="Preferred department">
             <option value="any">Any department</option>
-            <optgroup label="School of Business &amp; Entrepreneurship">
-              <option>Accounting</option><option>Economics</option><option>Finance</option>
-              <option>General Management</option><option>Human Resource Management</option>
-              <option>International Business</option><option>Management Information Systems</option>
-              <option>Marketing</option>
-            </optgroup>
-            <optgroup label="School of Engineering, Technology &amp; Sciences">
-              <option>Computer Science &amp; Engineering</option>
-              <option>Electrical &amp; Electronic Engineering</option>
-              <option>Physical Sciences</option>
-            </optgroup>
-            <optgroup label="School of Liberal Arts &amp; Social Sciences">
-              <option>English &amp; Modern Languages</option><option>Law</option>
-              <option>Media &amp; Communication</option>
-              <option>Social Sciences &amp; Humanities</option>
-            </optgroup>
-            <optgroup label="School of Environment &amp; Life Sciences">
-              <option>Environmental Science &amp; Management</option>
-              <option>Life Sciences</option>
-            </optgroup>
-            <optgroup label="School of Pharmacy &amp; Public Health">
-              <option>Pharmacy</option><option>Public Health</option>
-            </optgroup>
-            <option value="other">Other</option>
+            <option>BBA</option><option>CSE</option><option>EEE</option>
+            <option>English</option><option>Economics</option><option>HRM</option>
+            <option>Marketing</option><option>Finance</option><option>MIS</option>
+            <option>Media &amp; Communication</option><option>Law</option>
+            <option>Pharmacy</option><option>Architecture</option>
+            <option>Public Health</option><option value="other">Other</option>
           </select>
         </label>
         <label class="field">
@@ -118,7 +121,7 @@
 
       <label class="check">
         <input type="checkbox" id="ageCheck">
-        <span>I am <strong>18 or older</strong>, I am an IUB student, and I agree to the
+        <span>I am <strong>18 or older</strong>, I am a university student, and I agree to the
           <button type="button" class="linklike" data-open="termsModal">rules</button> and
           <button type="button" class="linklike" data-open="privacyModal">privacy note</button>.
           No harassment, no sexual content, no sharing personal details, no money requests.</span>
@@ -136,13 +139,13 @@
     </div>
 
     <div class="how">
-      <article><h3>1 · Get matched</h3><p>Pick a mode and, if you like, a department and year. We pair you with another waiting student — filters widen automatically if nobody matches.</p></article>
+      <article><h3>1 · Get matched</h3><p>Pick your university, who to match with, a mode and, if you like, a department and year. We pair you with another waiting IUB, NSU or AIUB student — filters widen automatically if nobody matches.</p></article>
       <article><h3>2 · Chat anonymously</h3><p>An icebreaker starts things off. Phone numbers, emails, links and social handles are masked automatically. Report or block anytime.</p></article>
       <article><h3>3 · Leave no trace</h3><p>Messages travel peer-to-peer through a realtime channel and are never written to a database. End the chat and it's gone.</p></article>
     </div>
 
     <footer class="foot">
-      <p><strong>Unofficial student project — not affiliated with, endorsed by, or operated by Independent University, Bangladesh.</strong></p>
+      <p><strong>Unofficial student project — not affiliated with, endorsed by, or operated by IUB, NSU, or AIUB.</strong></p>
       <p>
         <button type="button" class="linklike" data-open="privacyModal">Privacy</button> ·
         <button type="button" class="linklike" data-open="termsModal">Rules &amp; Terms</button> ·
@@ -157,6 +160,7 @@
     <h2>Looking for a stranger…</h2>
     <p id="queueStatus">Joining the queue…</p>
     <p class="queue-meta"><span id="queueOnline">—</span> online · waiting <span id="queueTime">0s</span></p>
+    <p class="queue-meta" id="queueUniCounts"></p>
     <button id="cancelQueueBtn" class="ghost">Cancel</button>
   </section>
 
@@ -164,9 +168,9 @@
   <section id="chat" class="chat" hidden>
     <div class="chat-head">
       <div class="partner">
-        <span class="avatar"><img src="iub-logo.jpg" alt="IUB logo" width="42" height="42"></span>
+        <span class="avatar" aria-hidden="true">💬</span>
         <div>
-          <strong id="partnerTitle">IUB Stranger</strong>
+          <strong id="partnerTitle">Campus Stranger</strong>
           <small id="partnerSub">Anonymous · text only</small>
         </div>
       </div>
