@@ -13,7 +13,7 @@ broadcast channels only).
 | File | Purpose |
 |---|---|
 | `index.html` | Page structure: landing, queue, chat, modals |
-| `styles.css` | Deep-green/gold academic theme, dark + light, mobile-first |
+| `styles.css` | IUB purple/deep-blue/orange theme with IUB logo, dark + light, mobile-first |
 | `app.js` | Matching, chat, safety filters, demo bot, all interactions |
 | `config.js` | **You fill this in**: Supabase URL + anon key |
 | `RESEARCH.md` | Research findings and design decisions |

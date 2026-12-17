@@ -311,27 +311,40 @@ function saveChatImage() {
   const H = 150 + rows.reduce((a, r) => a + r.lines.length * lineH + 34, 0) + 60;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
-  x.fillStyle = "#0b3d2e"; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#d4af37"; x.font = "800 30px 'Segoe UI', sans-serif";
+  const grad = x.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, "#3d1157"); grad.addColorStop(1, "#10123d");
+  x.fillStyle = grad; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#f7941e"; x.font = "800 30px 'Segoe UI', sans-serif";
   x.fillText("Campus Strangers — IUB", pad, 56);
-  x.fillStyle = "#a7c4b5"; x.font = "17px 'Segoe UI', sans-serif";
+  x.fillStyle = "#cdc4f2"; x.font = "17px 'Segoe UI', sans-serif";
   x.fillText("Anonymous chat · " + new Date().toLocaleDateString() + (state.demo ? " · Demo" : ""), pad, 86);
   let y = 130;
   for (const { m, lines } of rows) {
     const bw = Math.min(W - pad * 2 - 60, Math.max(...lines.map((l) => meas.measureText(l).width)) + 34);
     const bh = lines.length * lineH + 16;
     const bx = m.from === "me" ? W - pad - bw : pad;
-    x.fillStyle = m.from === "me" ? "#1d8a68" : "#173d2f";
+    x.fillStyle = m.from === "me" ? "#9333a8" : "#343a8f";
     x.beginPath(); x.roundRect(bx, y, bw, bh, 16); x.fill();
     x.fillStyle = "#fff"; x.font = "20px 'Segoe UI', sans-serif";
     lines.forEach((l, i) => x.fillText(l, bx + 17, y + 32 + i * lineH));
     y += bh + 18;
   }
-  x.fillStyle = "#a7c4b5"; x.font = "15px 'Segoe UI', sans-serif";
+  x.fillStyle = "#cdc4f2"; x.font = "15px 'Segoe UI', sans-serif";
   x.fillText("Unofficial student project · not affiliated with IUB", pad, H - 26);
-  const a = document.createElement("a");
-  a.download = "campus-strangers-chat.png"; a.href = c.toDataURL("image/png"); a.click();
-  toast("Chat image downloaded.");
+  const finish = () => {
+    const a = document.createElement("a");
+    a.download = "campus-strangers-chat.png"; a.href = c.toDataURL("image/png"); a.click();
+    toast("Chat image downloaded.");
+  };
+  const logo = new Image();
+  logo.onload = () => {
+    x.fillStyle = "#fff";
+    x.beginPath(); x.roundRect(W - pad - 92, 22, 92, 92, 16); x.fill();
+    x.drawImage(logo, W - pad - 86, 28, 80, 80);
+    finish();
+  };
+  logo.onerror = finish;
+  logo.src = "iub-logo.jpg";
 }
 
 /* ---------- report / block / save stranger ---------- */
