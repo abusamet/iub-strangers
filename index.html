@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Campus Strangers — IUB | Anonymous student chat</title>
+<meta name="description" content="Anonymous, text-only chat with a fellow Independent University, Bangladesh student. No signup, no profile, no chat history. Unofficial student project.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b3d2e'/%3E%3Ccircle cx='36' cy='50' r='15' fill='%23d4af37'/%3E%3Ccircle cx='64' cy='50' r='15' fill='%23ffffff' fill-opacity='.85'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="brand" aria-label="Campus Strangers IUB">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+    <span class="brand-text">Campus Strangers <small>IUB edition</small></span>
+  </div>
+  <div class="top-actions">
+    <span class="online-pill" id="onlinePill" title="Students online now"><span class="dot" aria-hidden="true"></span><span id="onlineCount">—</span>&nbsp;online</span>
+    <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" aria-pressed="true" title="Sound on/off">🔊</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark or light mode" title="Dark / light">🌙</button>
+    <button class="icon-btn" id="safetyBtn" aria-label="Safety and helplines" title="Safety">🛟</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ LANDING / SETUP ============ -->
+  <section id="landing" class="landing">
+    <div class="hero">
+      <p class="eyebrow">Independent University, Bangladesh · Bashundhara R/A</p>
+      <h1>Talk to a fellow IUB student.<br><span>Stay completely anonymous.</span></h1>
+      <p class="lede">Text only. No signup, no name, no photo, no profile — and no chat history kept on a server. When you both leave, the conversation is gone.</p>
+      <ul class="trust-row" aria-label="Privacy promises">
+        <li>🚫 No account</li>
+        <li>🕶️ No identity</li>
+        <li>🧹 Zero history</li>
+        <li>💬 Text only</li>
+      </ul>
+    </div>
+
+    <div class="panel setup" aria-labelledby="setupTitle">
+      <h2 id="setupTitle">Find your stranger</h2>
+
+      <div id="backendNotice" class="notice warn" hidden>
+        <strong>Backend not configured yet.</strong>
+        Live matching needs a Supabase project URL + anon key in <code>config.js</code>.
+        Until then, you can test everything in Demo mode below.
+      </div>
+
+      <label class="field">
+        <span>Chat mode</span>
+        <select id="modeSel" aria-label="Chat mode">
+          <option value="casual">☕ Casual chat</option>
+          <option value="study">📚 Study buddy</option>
+          <option value="help">🧭 Campus help</option>
+        </select>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Their department</span>
+          <select id="deptSel" aria-label="Preferred department">
+            <option value="any">Any department</option>
+            <optgroup label="School of Business &amp; Entrepreneurship">
+              <option>Accounting</option><option>Economics</option><option>Finance</option>
+              <option>General Management</option><option>Human Resource Management</option>
+              <option>International Business</option><option>Management Information Systems</option>
+              <option>Marketing</option>
+            </optgroup>
+            <optgroup label="School of Engineering, Technology &amp; Sciences">
+              <option>Computer Science &amp; Engineering</option>
+              <option>Electrical &amp; Electronic Engineering</option>
+              <option>Physical Sciences</option>
+            </optgroup>
+            <optgroup label="School of Liberal Arts &amp; Social Sciences">
+              <option>English &amp; Modern Languages</option><option>Law</option>
+              <option>Media &amp; Communication</option>
+              <option>Social Sciences &amp; Humanities</option>
+            </optgroup>
+            <optgroup label="School of Environment &amp; Life Sciences">
+              <option>Environmental Science &amp; Management</option>
+              <option>Life Sciences</option>
+            </optgroup>
+            <optgroup label="School of Pharmacy &amp; Public Health">
+              <option>Pharmacy</option><option>Public Health</option>
+            </optgroup>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Their year</span>
+          <select id="yearSel" aria-label="Preferred year">
+            <option value="any">Any year</option>
+            <option value="1">1st year</option><option value="2">2nd year</option>
+            <option value="3">3rd year</option><option value="4">4th year</option>
+            <option value="grad">Graduate</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Your department <em>(optional, shown to stranger)</em></span>
+          <select id="myDeptSel" aria-label="Your department"></select>
+        </label>
+        <label class="field">
+          <span>Your year <em>(optional)</em></span>
+          <select id="myYearSel" aria-label="Your year">
+            <option value="">Prefer not to say</option>
+            <option value="1">1st year</option><option value="2">2nd year</option>
+            <option value="3">3rd year</option><option value="4">4th year</option>
+            <option value="grad">Graduate</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="ageCheck">
+        <span>I am <strong>18 or older</strong>, I am an IUB student, and I agree to the
+          <button type="button" class="linklike" data-open="termsModal">rules</button> and
+          <button type="button" class="linklike" data-open="privacyModal">privacy note</button>.
+          No harassment, no sexual content, no sharing personal details, no money requests.</span>
+      </label>
+
+      <button id="startBtn" class="cta" disabled>Start chatting</button>
+      <button id="demoBtn" class="ghost" disabled>Try Demo mode (chat with a bot)</button>
+      <p class="fineprint">Demo mode is clearly labelled and never connects you to a real person — it exists so the interface can be tested end-to-end.</p>
+
+      <div id="savedBox" class="saved-box" hidden>
+        <h3>⭐ Saved strangers</h3>
+        <ul id="savedList"></ul>
+        <p class="fineprint">Reconnect codes live only in this browser. Share a code with your saved stranger outside this app only if you both choose to.</p>
+      </div>
+    </div>
+
+    <div class="how">
+      <article><h3>1 · Get matched</h3><p>Pick a mode and, if you like, a department and year. We pair you with another waiting student — filters widen automatically if nobody matches.</p></article>
+      <article><h3>2 · Chat anonymously</h3><p>An icebreaker starts things off. Phone numbers, emails, links and social handles are masked automatically. Report or block anytime.</p></article>
+      <article><h3>3 · Leave no trace</h3><p>Messages travel peer-to-peer through a realtime channel and are never written to a database. End the chat and it's gone.</p></article>
+    </div>
+
+    <footer class="foot">
+      <p><strong>Unofficial student project — not affiliated with, endorsed by, or operated by Independent University, Bangladesh.</strong></p>
+      <p>
+        <button type="button" class="linklike" data-open="privacyModal">Privacy</button> ·
+        <button type="button" class="linklike" data-open="termsModal">Rules &amp; Terms</button> ·
+        <button type="button" class="linklike" data-open="safetyModal">Safety &amp; helplines</button>
+      </p>
+    </footer>
+  </section>
+
+  <!-- ============ QUEUE ============ -->
+  <section id="queue" class="queue" hidden aria-live="polite">
+    <div class="radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+    <h2>Looking for a stranger…</h2>
+    <p id="queueStatus">Joining the queue…</p>
+    <p class="queue-meta"><span id="queueOnline">—</span> online · waiting <span id="queueTime">0s</span></p>
+    <button id="cancelQueueBtn" class="ghost">Cancel</button>
+  </section>
+
+  <!-- ============ CHAT ============ -->
+  <section id="chat" class="chat" hidden>
+    <div class="chat-head">
+      <div class="partner">
+        <span class="avatar" aria-hidden="true">🎓</span>
+        <div>
+          <strong id="partnerTitle">IUB Stranger</strong>
+          <small id="partnerSub">Anonymous · text only</small>
+        </div>
+      </div>
+      <div class="chat-actions">
+        <button class="chip" id="saveStrangerBtn" hidden title="Available after you exchange 10+ messages">⭐ Save stranger</button>
+        <button class="chip" id="saveImageBtn" title="Download this chat as an image">🖼️ Save image</button>
+        <button class="chip danger" id="reportBtn">🚩 Report</button>
+        <button class="chip danger" id="blockBtn">⛔ Block</button>
+      </div>
+    </div>
+
+    <div id="demoBanner" class="notice demo" hidden>🧪 <strong>Demo mode</strong> — you are chatting with a bot, not a real student.</div>
+    <div id="partnerBanner" class="notice warn" hidden></div>
+    <div id="icebreaker" class="icebreaker" hidden></div>
+
+    <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+    <p id="typing" class="typing" hidden>Stranger is typing…</p>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <button type="button" id="nextBtn" class="next-btn" title="Next stranger (tap twice to confirm)">Next ⏭</button>
+      <label class="sr-only" for="input">Type a message</label>
+      <textarea id="input" rows="1" maxlength="500" placeholder="Type a message… (Enter to send)"></textarea>
+      <span id="counter" class="counter" aria-hidden="true">500</span>
+      <button type="submit" id="sendBtn" class="send-btn" aria-label="Send message">Send</button>
+    </form>
+    <div class="chat-foot">
+      <button type="button" class="linklike" id="endBtn">End chat</button>
+      <span aria-hidden="true">·</span>
+      <span>Never share your name, ID, phone, or send money.</span>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="icon-btn modal-close" id="modalClose" aria-label="Close">✕</button>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
