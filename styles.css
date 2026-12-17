@@ -18,6 +18,7 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Bengali",s
   radial-gradient(900px 480px at 85% -10%,rgba(212,175,55,.16),transparent 60%),
   radial-gradient(800px 520px at -10% 10%,rgba(29,138,104,.22),transparent 55%),var(--bg);
   color:var(--text);min-height:100dvh;line-height:1.55}
+[hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#1a1405;padding:8px 14px;border-radius:10px;z-index:99}
 .skip:focus{left:8px}
